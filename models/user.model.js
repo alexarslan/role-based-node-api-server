@@ -27,19 +27,14 @@ const UserSchema = new db.Schema({
 	}
 })
 
+// mongoose 9 no longer passes next() to async hooks, so throw instead of calling it.
 // dont change the function to arrow ecma style.
-UserSchema.pre('save', async function(next){
-	try{
-		if(this.isNew){
-			const salt = await bcrypt.genSalt(10);
-			const hashedPassword = await bcrypt.hash(this.password,salt)
-			this.password = hashedPassword;
-		}
-		next();
-	}catch(error){
-		next(error)
+UserSchema.pre('save', async function(){
+	if(this.isNew){
+		const salt = await bcrypt.genSalt(10);
+		const hashedPassword = await bcrypt.hash(this.password,salt)
+		this.password = hashedPassword;
 	}
-
 })
 
 const User = db.model('user', UserSchema);

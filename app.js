@@ -71,10 +71,9 @@ const StartMyApp = () => {
   });
 
   // working with mongodb using mongoose ORM, and mongo compass, mongodb atlas cloud
+  // mongoose 7+ removed the useNewUrlParser / useUnifiedTopology options
   db.connect(process.env.HOST, {
-    dbname: process.env.DB,
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
+    dbName: process.env.DB,
   })
     .then(() => {
       console.log(

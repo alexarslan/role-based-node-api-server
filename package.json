@@ -33,8 +33,11 @@
     "express-validator": "^7.3.2",
     "http-errors": "^2.0.1",
     "jquery": "^3.7.1",
-    "mongoose": "^6.13.14",
+    "mongoose": "^9.13.3",
     "morgan": "^1.12.1",
     "sass": "^1.109.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
   }
 }
